@@ -19,11 +19,11 @@
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"Person",
-  "name":"Axel Turrén",
-  "url":"https://axturren.netlify.app/",
-  "sameAs":[
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Axel Turrén",
+  "url": "https://axturren.netlify.app/",
+  "sameAs": [
     "https://www.artstation.com/turrxn",
     "https://www.instagram.com/axturren/",
     "https://www.behance.net/axturren",
@@ -43,6 +43,170 @@
 <link rel="stylesheet" href="css/sections.css">
 
 <script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+<style>
+/* ===== PROCESO: miniaturas ===== */
+#workshop .timeline-step {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+#workshop .timeline-step img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #111;
+  border: 1px solid rgba(240, 17, 136, .82);
+  outline: 1px solid rgba(240, 17, 136, .22);
+  outline-offset: 3px;
+  filter: grayscale(18%);
+  transition: transform .28s ease, filter .28s ease,
+              border-color .28s ease, box-shadow .28s ease;
+}
+
+#workshop .timeline-step:hover img,
+#workshop .timeline-step:focus-visible img {
+  transform: translateY(-4px);
+  filter: grayscale(0);
+  border-color: #f01188;
+  box-shadow: 0 0 0 1px rgba(240, 17, 136, .35),
+              0 12px 35px rgba(240, 17, 136, .2);
+}
+
+#workshop .timeline-step:focus-visible {
+  outline: 2px solid #f01188;
+  outline-offset: 8px;
+}
+
+/* ===== LIGHTBOX ===== */
+.process-lightbox[hidden] {
+  display: none !important;
+}
+
+.process-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 24px;
+  background: rgba(5, 5, 7, .9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.process-lightbox__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(1080px, 94vw);
+  max-height: 92vh;
+  margin: auto;
+  padding: clamp(10px, 2vw, 20px);
+  border: 1px solid rgba(240, 17, 136, .8);
+  background: #0b0b0c;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, .55),
+              0 0 35px rgba(240, 17, 136, .16);
+  text-align: center;
+}
+
+.process-lightbox__panel figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+.process-lightbox__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border: 1px solid rgba(240, 17, 136, .22);
+}
+
+.process-lightbox__caption {
+  width: 100%;
+  margin-top: 12px;
+  color: #f01188;
+  font: 500 12px/1.5 "JetBrains Mono", monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.process-lightbox__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #f01188;
+  color: #fff;
+  background: rgba(10, 10, 12, .92);
+  font: 500 28px/1 Inter, sans-serif;
+  cursor: pointer;
+}
+
+.process-lightbox__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.process-lightbox__navigation button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #f01188;
+  color: #fff;
+  background: #0b0b0c;
+  font-size: 30px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.process-lightbox__close:hover,
+.process-lightbox__close:focus-visible,
+.process-lightbox__navigation button:hover,
+.process-lightbox__navigation button:focus-visible {
+  background: #f01188;
+}
+
+.process-lightbox__navigation button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.process-lightbox__counter {
+  color: #f01188;
+  font: 12px "JetBrains Mono", monospace;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 600px) {
+  .process-lightbox { padding: 12px; }
+  .process-lightbox__panel { width: 96vw; padding: 8px; }
+  .process-lightbox__image { max-height: 68vh; }
+}
+</style>
 </head>
 
 <body>
@@ -57,9 +221,7 @@
     axturren<span aria-hidden="true">®</span>
   </a>
 
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-    Menú
-  </button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button>
 
   <div class="nav-links" id="nav-links">
     <a href="#work"><span class="nav-index" aria-hidden="true">01</span>Archivo</a>
@@ -71,267 +233,215 @@
 
 <main id="main">
 
-  <!-- HERO / PORTADA -->
-  <section class="hero section--bleed" id="top" aria-labelledby="hero-title">
+<!-- HERO -->
+<section class="hero section--bleed" id="top" aria-labelledby="hero-title">
+  <div class="hero-stage">
+    <div class="hero-copy">
+      <p class="eyebrow">Portafolio digital <span>· México</span></p>
 
-    <div class="hero-stage">
+      <h1 class="hero-name" id="hero-title">
+        Axel<br><span>Turrén</span>
+      </h1>
 
-      <div class="hero-copy">
-        <p class="eyebrow">Portafolio digital <span>· México</span></p>
-
-        <h1 class="hero-name" id="hero-title">
-          Axel<br><span>Turrén</span>
-        </h1>
-
-        <div class="role-stage" aria-live="polite">
-          <span class="prefix" aria-hidden="true">/</span>
-          <span class="role-word" id="role-word">Modelador 3D</span>
-          <span class="cursor-blink" aria-hidden="true"></span>
-        </div>
-      </div>
-
-      <div class="hero-object" aria-label="Objeto 3D interactivo destacado">
-        <span class="hero-object-index" aria-hidden="true">OBJ / 001</span>
-
-        <model-viewer
-          class="hero-model"
-          src="assets/models/Ferrari-F599.glb"
-          alt="Modelo 3D del Ferrari F599 realizado en Maya"
-          loading="eager"
-          reveal="auto"
-          camera-orbit="35deg 75deg auto"
-          field-of-view="30deg"
-          environment-image="neutral"
-          exposure="1"
-          shadow-intensity="1"
-          shadow-softness="1"
-          interaction-prompt="none"
-          disable-zoom
-          disable-pan
-          auto-rotate
-          rotation-per-second="6deg">
-        </model-viewer>
-
-        <span class="hero-object-caption">
-          Ferrari F599 <span>· Modelado 3D</span>
-        </span>
-      </div>
-
-    </div>
-
-    <div class="hero-info">
-      <p class="hero-desc">
-        Estudiante de Animación y Diseño de Contenidos Digitales.
-        Construyo piezas 3D, exploraciones visuales y experiencias
-        digitales desde la idea hasta su forma.
-      </p>
-
-      <div class="cta-row">
-        <a href="#work" class="btn-primary">
-          Explorar archivo <span aria-hidden="true">↘</span>
-        </a>
-
-        <a href="#contact" class="btn-ghost">
-          Trabajemos juntos <span aria-hidden="true">↗</span>
-        </a>
+      <div class="role-stage">
+        <span class="prefix" aria-hidden="true">/</span>
+        <span class="role-word" id="role-word">Modelador 3D</span>
+        <span class="cursor-blink" aria-hidden="true"></span>
       </div>
     </div>
 
-    <div class="hero-meta" aria-hidden="true">
-      <span id="camera-readout">AZ — · EL —</span>
-      <span>Portfolio / 2026</span>
+    <div class="hero-object" aria-label="Objeto 3D interactivo destacado">
+      <span class="hero-object-index" aria-hidden="true">OBJ / 001</span>
+
+      <model-viewer
+        class="hero-model"
+        src="assets/models/Ferrari-F599.glb"
+        alt="Modelo 3D del Ferrari F599 realizado en Maya"
+        loading="eager"
+        camera-orbit="35deg 75deg auto"
+        field-of-view="30deg"
+        environment-image="neutral"
+        shadow-intensity="1"
+        shadow-softness="1"
+        interaction-prompt="none"
+        disable-zoom
+        disable-pan
+        auto-rotate
+        rotation-per-second="6deg">
+      </model-viewer>
+
+      <span class="hero-object-caption">Ferrari F599 <span>· Modelado 3D</span></span>
     </div>
+  </div>
 
-    <div class="scroll-hint" aria-hidden="true">Scroll para explorar</div>
-
-  </section>
-
-
-  <!-- ARCHIVO / PROYECTOS -->
-  <section id="work" class="archive" aria-labelledby="work-title">
-
-    <div class="archive-topline eyebrow reveal">
-      <span>01 / Archivo</span>
-      <span>Selección de proyectos</span>
-    </div>
-
-    <div class="section-head reveal">
-      <h2 id="work-title">
-        Trabajo<br>seleccionado<span class="section-period">.</span>
-      </h2>
-
-      <p>
-        Modelado, diseño y experimentación. Una selección de proyectos
-        personales y académicos que documentan mi exploración visual y técnica.
-      </p>
-    </div>
-
-    <div class="archive-grid projects-grid">
-
-      <!-- Proyecto 01 -->
-      <article class="piece piece--feature project-card reveal" data-category="3d">
-
-        <div class="piece-media piece-media--model">
-          <span class="media-index" aria-hidden="true">01 — 3D / MODEL</span>
-
-          <model-viewer
-            src="assets/models/Ferrari-F599.glb"
-            alt="Modelo 3D Ferrari F599"
-            loading="lazy"
-            reveal="auto"
-            camera-controls
-            touch-action="pan-y"
-            auto-rotate
-            environment-image="neutral"
-            shadow-intensity="1">
-          </model-viewer>
-        </div>
-
-        <div class="piece-info">
-          <p class="piece-id">
-            <span class="num">001</span>
-            <span class="piece-cat">Modelado · Automotriz</span>
-          </p>
-
-          <h3>Ferrari F599</h3>
-
-          <p>
-            Estudio de modelado de un Ferrari F599, enfocado en la
-            construcción de volúmenes y lectura de la silueta.
-          </p>
-
-          <div class="stack">
-            <span>Maya</span>
-            <span>Modelado 3D</span>
-          </div>
-        </div>
-
-      </article>
-
-
-      <!-- Proyecto 02 -->
-      <article class="piece piece--wide project-card reveal" data-category="uiux">
-
-        <div class="piece-media piece-media--video">
-          <span class="media-index" aria-hidden="true">02 — INTERFACE / MOTION</span>
-
-          <video class="project-video" controls preload="metadata" playsinline>
-            <source src="assets/images/Video-RPI-compri.mp4" type="video/mp4">
-            Tu navegador no soporta el elemento de video.
-          </video>
-        </div>
-
-        <div class="piece-info">
-          <p class="piece-id">
-            <span class="num">002</span>
-            <span class="piece-cat">UI / UX</span>
-          </p>
-
-          <h3>Repositorio PI</h3>
-
-          <p>
-            Propuesta de interfaz digital para un repositorio web de
-            proyectos integradores de la UPGCH, en la carrera de
-            Ingeniería en Animación.
-          </p>
-
-          <div class="stack">
-            <span>Prototipo</span>
-            <span>UI / UX</span>
-            <span>Python</span>
-          </div>
-        </div>
-
-      </article>
-
-
-      <!-- Proyecto 03 -->
-      <article class="piece project-card reveal" data-category="3d">
-
-        <div class="piece-media piece-media--model">
-          <span class="media-index" aria-hidden="true">03 — 3D / OBJECT</span>
-
-          <model-viewer
-            src="assets/models/Silloncito.glb"
-            alt="Modelo 3D de un sillón"
-            loading="lazy"
-            reveal="auto"
-            camera-controls
-            touch-action="pan-y"
-            auto-rotate
-            environment-image="neutral"
-            shadow-intensity="1">
-          </model-viewer>
-        </div>
-
-        <div class="piece-info">
-          <p class="piece-id">
-            <span class="num">003</span>
-            <span class="piece-cat">Objeto · 3D</span>
-          </p>
-
-          <h3>Silloncito</h3>
-
-          <p>
-            Ejercicio de modelado de mobiliario y exploración de formas.
-          </p>
-
-          <div class="stack">
-            <span>Maya</span>
-            <span>Modelado 3D</span>
-          </div>
-        </div>
-
-      </article>
-
-
-      <!-- Proyecto 04 -->
-      <article class="piece project-card reveal" data-category="video">
-
-        <div class="piece-media piece-media--empty">
-          <span class="media-index">04 — AUDIOVISUAL</span>
-          <span class="empty-mark" aria-hidden="true">＋</span>
-          <span class="empty-caption">Proyecto en preparación</span>
-        </div>
-
-        <div class="piece-info">
-          <p class="piece-id">
-            <span class="num">004</span>
-            <span class="piece-cat">Video · Motion</span>
-          </p>
-
-          <h3>Estudio audiovisual</h3>
-
-          <p>
-            Exploración de edición, composición y movimiento para
-            construir una pieza digital.
-          </p>
-
-          <div class="stack">
-            <span>DaVinci Resolve</span>
-            <span>Edición</span>
-          </div>
-        </div>
-
-      </article>
-
-    </div>
-
-    <p class="archive-footnote reveal">
-      <span>END OF CURRENT SELECTION</span>
-      <span>Más proyectos en desarrollo</span>
+  <div class="hero-info">
+    <p class="hero-desc">
+      Estudiante de Animación y Diseño de Contenidos Digitales.
+      Construyo piezas 3D, exploraciones visuales y experiencias
+      digitales desde la idea hasta su forma.
     </p>
 
-  </section>
+    <div class="cta-row">
+      <a href="#work" class="btn-primary">Explorar archivo <span aria-hidden="true">↘</span></a>
+      <a href="#contact" class="btn-ghost">Trabajemos juntos <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
 
+  <div class="hero-meta" aria-hidden="true">
+    <span id="camera-readout">AZ — · EL —</span>
+    <span>Portfolio / 2026</span>
+  </div>
 
-  <!-- PROCESO / HERRAMIENTAS -->
- 
-<section id="workshop" class="workshop">
+  <div class="scroll-hint" aria-hidden="true">Scroll para explorar</div>
+</section>
+
+<!-- ARCHIVO -->
+<section id="work" class="archive" aria-labelledby="work-title">
+  <div class="archive-topline eyebrow reveal">
+    <span>01 / Archivo</span>
+    <span>Selección de proyectos</span>
+  </div>
+
+  <div class="section-head reveal">
+    <h2 id="work-title">Trabajo<br>seleccionado<span class="section-period">.</span></h2>
+    <p>
+      Modelado, diseño y experimentación. Una selección de proyectos
+      personales y académicos que documentan mi exploración visual y técnica.
+    </p>
+  </div>
+
+  <div class="archive-grid projects-grid">
+
+    <article class="piece piece--feature project-card reveal" data-category="3d">
+      <div class="piece-media piece-media--model">
+        <span class="media-index" aria-hidden="true">01 — 3D / MODEL</span>
+
+        <model-viewer
+          src="assets/models/Ferrari-F599.glb"
+          alt="Modelo 3D Ferrari F599"
+          loading="lazy"
+          camera-controls
+          touch-action="pan-y"
+          auto-rotate
+          environment-image="neutral"
+          shadow-intensity="1">
+        </model-viewer>
+      </div>
+
+      <div class="piece-info">
+        <p class="piece-id">
+          <span class="num">001</span>
+          <span class="piece-cat">Modelado · Automotriz</span>
+        </p>
+        <h3>Ferrari F599</h3>
+        <p>
+          Estudio de modelado de un Ferrari F599, enfocado en la
+          construcción de volúmenes y lectura de la silueta.
+        </p>
+        <div class="stack">
+          <span>Maya</span>
+          <span>Modelado 3D</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="piece piece--wide project-card reveal" data-category="uiux">
+      <div class="piece-media piece-media--video">
+        <span class="media-index" aria-hidden="true">02 — INTERFACE / MOTION</span>
+
+        <video class="project-video" controls preload="metadata" playsinline>
+          <source src="assets/images/Video-RPI-compri.mp4" type="video/mp4">
+          Tu navegador no soporta el elemento de video.
+        </video>
+      </div>
+
+      <div class="piece-info">
+        <p class="piece-id">
+          <span class="num">002</span>
+          <span class="piece-cat">UI / UX</span>
+        </p>
+        <h3>Repositorio PI</h3>
+        <p>
+          Propuesta de interfaz digital para un repositorio web de
+          proyectos integradores de la UPGCH, en la carrera de
+          Ingeniería en Animación.
+        </p>
+        <div class="stack">
+          <span>Prototipo</span>
+          <span>UI / UX</span>
+          <span>Python</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="piece project-card reveal" data-category="3d">
+      <div class="piece-media piece-media--model">
+        <span class="media-index" aria-hidden="true">03 — 3D / OBJECT</span>
+
+        <model-viewer
+          src="assets/models/Silloncito.glb"
+          alt="Modelo 3D de un sillón"
+          loading="lazy"
+          camera-controls
+          touch-action="pan-y"
+          auto-rotate
+          environment-image="neutral"
+          shadow-intensity="1">
+        </model-viewer>
+      </div>
+
+      <div class="piece-info">
+        <p class="piece-id">
+          <span class="num">003</span>
+          <span class="piece-cat">Objeto · 3D</span>
+        </p>
+        <h3>Silloncito</h3>
+        <p>Ejercicio de modelado de mobiliario y exploración de formas.</p>
+        <div class="stack">
+          <span>Maya</span>
+          <span>Modelado 3D</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="piece project-card reveal" data-category="video">
+      <div class="piece-media piece-media--empty">
+        <span class="media-index" aria-hidden="true">04 — AUDIOVISUAL</span>
+        <span class="empty-mark" aria-hidden="true">＋</span>
+        <span class="empty-caption">Proyecto en preparación</span>
+      </div>
+
+      <div class="piece-info">
+        <p class="piece-id">
+          <span class="num">004</span>
+          <span class="piece-cat">Video · Motion</span>
+        </p>
+        <h3>Estudio audiovisual</h3>
+        <p>
+          Exploración de edición, composición y movimiento para
+          construir una pieza digital.
+        </p>
+        <div class="stack">
+          <span>DaVinci Resolve</span>
+          <span>Edición</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="archive-footnote reveal">
+    <span>END OF CURRENT SELECTION</span>
+    <span>Más proyectos en desarrollo</span>
+  </p>
+</section>
+
+<!-- PROCESO -->
+<section id="workshop" class="workshop" aria-labelledby="workshop-title">
   <div class="case-timeline">
     <div class="case-timeline-heading">
       <span class="section-label">PROCESS / 01</span>
-      <h2>Behind the <span>work.</span></h2>
+      <h2 id="workshop-title">Behind the <span>work.</span></h2>
     </div>
 
     <div class="timeline-project">
@@ -341,37 +451,42 @@
 
     <div class="timeline-track">
 
-      <a class="timeline-step" href="assets/images/proceso/Akali.png" target="_blank">
+      <a class="timeline-step" href="assets/images/proceso/Akali.png"
+         data-caption="Referencias" aria-label="Ampliar imagen: Referencias">
         <span class="timeline-dot"></span>
-        <img src="assets/images/proceso/Akali.png" alt="Referencias">
+        <img src="assets/images/proceso/Akali.png" alt="Referencias" loading="lazy">
         <span class="timeline-number">01</span>
         <span class="timeline-title">Referencias</span>
       </a>
 
-      <a class="timeline-step" href="assets/images/proceso/Akali.png " target="_blank">
+      <a class="timeline-step" href="assets/images/proceso/Akali.png"
+         data-caption="Blockout" aria-label="Ampliar imagen: Blockout">
         <span class="timeline-dot"></span>
-        <img src="assets/images/proceso/Akali.png" alt="Blockout">
+        <img src="assets/images/proceso/Akali.png" alt="Blockout" loading="lazy">
         <span class="timeline-number">02</span>
         <span class="timeline-title">Blockout</span>
       </a>
 
-      <a class="timeline-step" href="assets/images/proceso/Akali.png" target="_blank">
+      <a class="timeline-step" href="assets/images/proceso/Akali.png"
+         data-caption="Modelado" aria-label="Ampliar imagen: Modelado">
         <span class="timeline-dot"></span>
-        <img src="assets/images/proceso/Akali.png" alt="Modelado">
+        <img src="assets/images/proceso/Akali.png" alt="Modelado" loading="lazy">
         <span class="timeline-number">03</span>
         <span class="timeline-title">Modelado</span>
       </a>
 
-      <a class="timeline-step" href="assets/images/proceso/Akali.png" target="_blank">
+      <a class="timeline-step" href="assets/images/proceso/Akali.png"
+         data-caption="Lookdev" aria-label="Ampliar imagen: Lookdev">
         <span class="timeline-dot"></span>
-        <img src="assets/images/proceso/Akali.png" alt="Lookdev">
+        <img src="assets/images/proceso/Akali.png" alt="Lookdev" loading="lazy">
         <span class="timeline-number">04</span>
         <span class="timeline-title">Lookdev</span>
       </a>
 
-      <a class="timeline-step" href="assets/images/proceso/Akali.png" target="_blank">
+      <a class="timeline-step" href="assets/images/proceso/Akali.png"
+         data-caption="Resultado final" aria-label="Ampliar imagen: Resultado final">
         <span class="timeline-dot"></span>
-        <img src="assets/images/proceso/Akali.png" alt="Resultado final">
+        <img src="assets/images/proceso/Akali.png" alt="Resultado final" loading="lazy">
         <span class="timeline-number">05</span>
         <span class="timeline-title">Final</span>
       </a>
@@ -380,110 +495,93 @@
   </div>
 </section>
 
+<!-- PERFIL -->
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="archive-topline eyebrow reveal">
+    <span>03 / Perfil</span>
+    <span>Axel Turrén</span>
+  </div>
 
-  <!-- PERFIL -->
-  <section id="about" class="about" aria-labelledby="about-title">
+  <div class="about-layout">
+    <div class="about-copy reveal">
+      <h2 id="about-title">
+        Diseño digital.<br>
+        Forma, función<br>
+        y <span>curiosidad.</span>
+      </h2>
 
-    <div class="archive-topline eyebrow reveal">
-      <span>03 / Perfil</span>
-      <span>Axel Turrén</span>
+      <p>
+        Estoy construyendo mi perfil profesional alrededor del modelado 3D,
+        la animación y el diseño de contenido digital. Me interesa cómo una
+        idea puede evolucionar desde un concepto visual hasta una pieza terminada.
+      </p>
+
+      <p>
+        Disfruto experimentar con herramientas y lenguajes distintos,
+        combinando criterio visual con resolución técnica.
+      </p>
     </div>
 
-    <div class="about-layout">
+    <aside class="about-aside reveal">
+      <span class="label">Enfoques</span>
 
-      <div class="about-copy reveal">
-
-        <h2 id="about-title">
-          Diseño digital.<br>
-          Forma, función<br>
-          y <span>curiosidad.</span>
-        </h2>
-
-        <p>
-          Estoy construyendo mi perfil profesional alrededor del modelado 3D,
-          la animación y el diseño de contenido digital. Me interesa cómo una
-          idea puede evolucionar desde un concepto visual hasta una pieza terminada.
-        </p>
-
-        <p>
-          Disfruto experimentar con herramientas y lenguajes distintos,
-          combinando criterio visual con resolución técnica.
-        </p>
-
-      </div>
-
-      <aside class="about-aside reveal">
-
-        <span class="label">Enfoques</span>
-
-        <div class="pillars">
-
-          <div class="pillar">
-            <span class="tag">01 / 3D</span>
-            <h3>Modelado</h3>
-            <p>Objetos, ambientes y formas digitales. Principalmente Autodesk Maya.</p>
-          </div>
-
-          <div class="pillar">
-            <span class="tag">02 / Motion</span>
-            <h3>Animación</h3>
-            <p>Movimiento, composición y narrativa para contenido audiovisual.</p>
-          </div>
-
-          <div class="pillar">
-            <span class="tag">03 / Design</span>
-            <h3>Diseño</h3>
-            <p>Interfaces y composición visual con atención a función y estética.</p>
-          </div>
-
+      <div class="pillars">
+        <div class="pillar">
+          <span class="tag">01 / 3D</span>
+          <h3>Modelado</h3>
+          <p>Objetos, ambientes y formas digitales. Principalmente Autodesk Maya.</p>
         </div>
-      </aside>
 
-    </div>
+        <div class="pillar">
+          <span class="tag">02 / Motion</span>
+          <h3>Animación</h3>
+          <p>Movimiento, composición y narrativa para contenido audiovisual.</p>
+        </div>
 
-  </section>
-
-
-  <!-- CONTACTO -->
-  <section id="contact" class="contact" aria-labelledby="contact-title">
-
-    <div class="archive-topline eyebrow reveal">
-      <span>04 / Contacto</span>
-      <span>Disponible para colaboraciones</span>
-    </div>
-
-    <div class="contact-layout">
-
-      <div>
-        <h2 class="reveal" id="contact-title">
-          Una idea<br>
-          en mente<span class="accent">?</span><br>
-          Hablemos.
-        </h2>
-
-        <p class="reveal">
-          ¿Tienes un proyecto, una colaboración o simplemente quieres conectar?
-          Escríbeme.
-        </p>
-
-        <a href="mailto:axel.turren-2005@gmail.com" class="btn-primary reveal">
-          Enviar correo <span aria-hidden="true">↗</span>
-        </a>
+        <div class="pillar">
+          <span class="tag">03 / Design</span>
+          <h3>Diseño</h3>
+          <p>Interfaces y composición visual con atención a función y estética.</p>
+        </div>
       </div>
+    </aside>
+  </div>
+</section>
 
-      <div class="contact-links reveal" aria-label="Redes y portafolios">
+<!-- CONTACTO -->
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="archive-topline eyebrow reveal">
+    <span>04 / Contacto</span>
+    <span>Disponible para colaboraciones</span>
+  </div>
 
-        <a href="https://www.artstation.com/turrxn" target="_blank" rel="noopener noreferrer">ArtStation</a>
-        <a href="https://www.instagram.com/axturren/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.behance.net/axturren" target="_blank" rel="noopener noreferrer">Behance</a>
-        <a href="https://www.linkedin.com/in/axturr%C3%A9n/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://sketchfab.com/axturren" target="_blank" rel="noopener noreferrer">Sketchfab</a>
+  <div class="contact-layout">
+    <div>
+      <h2 class="reveal" id="contact-title">
+        Una idea<br>
+        en mente<span class="accent">?</span><br>
+        Hablemos.
+      </h2>
 
-      </div>
+      <p class="reveal">
+        ¿Tienes un proyecto, una colaboración o simplemente quieres conectar?
+        Escríbeme.
+      </p>
 
+      <a href="mailto:axel.turren-2005@gmail.com" class="btn-primary reveal">
+        Enviar correo <span aria-hidden="true">↗</span>
+      </a>
     </div>
 
-  </section>
+    <div class="contact-links reveal" aria-label="Redes y portafolios">
+      <a href="https://www.artstation.com/turrxn" target="_blank" rel="noopener noreferrer">ArtStation</a>
+      <a href="https://www.instagram.com/axturren/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.behance.net/axturren" target="_blank" rel="noopener noreferrer">Behance</a>
+      <a href="https://www.linkedin.com/in/axturr%C3%A9n/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://sketchfab.com/axturren" target="_blank" rel="noopener noreferrer">Sketchfab</a>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -493,9 +591,115 @@
   <a href="#top">Volver arriba ↑</a>
 </footer>
 
-<script src="js/main.js"></script>
-<script src="js/role-cycle.js"></script>
-<script src="js/hero.js"></script>
+<!-- Lightbox (fuera de <main>) -->
+<div class="process-lightbox"
+     id="process-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Vista ampliada del proceso"
+     hidden>
+  <div class="process-lightbox__panel">
+    <button class="process-lightbox__close" type="button" aria-label="Cerrar imagen ampliada">×</button>
+
+    <figure>
+      <img class="process-lightbox__image" id="process-lightbox-image" src="" alt="">
+      <figcaption class="process-lightbox__caption" id="process-lightbox-caption"></figcaption>
+    </figure>
+
+    <div class="process-lightbox__navigation">
+      <button type="button" class="process-lightbox__prev" aria-label="Imagen anterior">‹</button>
+      <span class="process-lightbox__counter" aria-live="polite"></span>
+      <button type="button" class="process-lightbox__next" aria-label="Imagen siguiente">›</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js" defer></script>
+<script src="js/role-cycle.js" defer></script>
+<script src="js/hero.js" defer></script>
+
+<script>
+(() => {
+  const lightbox    = document.getElementById('process-lightbox');
+  const enlarged    = document.getElementById('process-lightbox-image');
+  const caption     = document.getElementById('process-lightbox-caption');
+  const closeButton = lightbox.querySelector('.process-lightbox__close');
+  const prevButton  = lightbox.querySelector('.process-lightbox__prev');
+  const nextButton  = lightbox.querySelector('.process-lightbox__next');
+  const counter     = lightbox.querySelector('.process-lightbox__counter');
+  const steps       = [...document.querySelectorAll('#workshop .timeline-step')];
+
+  let currentIndex = 0;
+  let lastFocused  = null;
+
+  const pad = n => String(n).padStart(2, '0');
+
+  function showImage(index) {
+    currentIndex = (index + steps.length) % steps.length;
+
+    const link  = steps[currentIndex];
+    const thumb = link.querySelector('img');
+    const text  = link.dataset.caption || thumb.alt || '';
+
+    enlarged.src = link.href;
+    enlarged.alt = thumb.alt || text;
+    caption.textContent = text;
+    counter.textContent = `${pad(currentIndex + 1)} / ${pad(steps.length)}`;
+
+    prevButton.disabled = nextButton.disabled = steps.length <= 1;
+  }
+
+  function openLightbox(link) {
+    lastFocused = link;
+    showImage(steps.indexOf(link));
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    enlarged.removeAttribute('src');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+  }
+
+  steps.forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      openLightbox(link);
+    });
+  });
+
+  prevButton.addEventListener('click', () => showImage(currentIndex - 1));
+  nextButton.addEventListener('click', () => showImage(currentIndex + 1));
+  closeButton.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (lightbox.hidden) return;
+    if (event.key === 'Escape')     closeLightbox();
+    if (event.key === 'ArrowLeft')  showImage(currentIndex - 1);
+    if (event.key === 'ArrowRight') showImage(currentIndex + 1);
+  });
+
+  // Swipe en móvil
+  let touchStartX = 0;
+
+  enlarged.addEventListener('touchstart', event => {
+    touchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
+
+  enlarged.addEventListener('touchend', event => {
+    const diff = event.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) < 50) return;
+    showImage(currentIndex + (diff > 0 ? -1 : 1));
+  }, { passive: true });
+})();
+</script>
 
 </body>
 </html>
