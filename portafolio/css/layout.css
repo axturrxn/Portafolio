@@ -1,3 +1,7 @@
+/* =========================================
+   TURRXN — LAYOUT
+   Fondo, navegación, estructura de sección, footer y reveal.
+========================================= */
 
 /* ---------- Background texture ---------- */
 .noise {
@@ -23,7 +27,7 @@
     ),
     radial-gradient(
       600px circle at 8% 85%,
-      rgba(229, 72, 160, 0.025),
+      rgba(var(--magenta-rgb), 0.025),
       transparent 65%
     );
 }
@@ -55,7 +59,7 @@ nav {
   padding-inline: var(--gutter);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: rgba(11, 11, 12, 0.78);
+  background: rgba(var(--bg-rgb), 0.78);
   border-bottom: 1px solid transparent;
   transition:
     border-color var(--dur) ease,
@@ -64,17 +68,27 @@ nav {
 
 nav.scrolled {
   border-bottom-color: var(--border);
-  background: rgba(11, 11, 12, 0.92);
+  background: rgba(var(--bg-rgb), 0.92);
 }
 
 .nav-mark {
-  font-family: var(--mono);
-  font-size: var(--fs-sm);
-  letter-spacing: 0.04em;
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  background: linear-gradient(
+    105deg,
+    var(--magenta) 0%,
+    var(--magenta) 35%,
+    #F4DDEB 72%,
+    #F5F2EE 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 .nav-mark::before {
@@ -197,56 +211,58 @@ section {
   max-width: none;
 }
 
-/* Editorial grid */
-.grid-12 {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--space-6);
-}
-
-/* ---------- Section labels ---------- */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.eyebrow::before {
-  content: '';
-  width: 20px;
-  height: 1px;
-  background: var(--metal-3);
+@media (max-width: 640px) {
+  section:not(.hero) {
+    padding-block: 4.5rem;
+  }
 }
 
 /* ---------- Footer ---------- */
 footer {
   position: relative;
   z-index: 2;
-  padding: var(--space-8) var(--gutter);
-  border-top: 1px solid var(--border);
   display: flex;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
   font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
 }
 
-/* ---------- Reveal on scroll ---------- */
+footer a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+footer a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ---------- Reveal on scroll ----------
+   Solo se oculta si hay JavaScript (scripting: enabled);
+   sin JS el contenido se ve completo. */
 @media (scripting: enabled) {
   .reveal {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(24px);
     transition:
-      opacity var(--dur-slow) var(--ease-out),
-      transform var(--dur-slow) var(--ease-out);
-    transition-delay: var(--reveal-delay, 0ms);
+      opacity var(--dur-slow) ease,
+      transform var(--dur-slow) var(--ease-reveal);
   }
 
   .reveal.in {
@@ -255,14 +271,9 @@ footer {
   }
 }
 
-/* ---------- Responsive refinements ---------- */
-@media (max-width: 520px) {
-  footer {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .grid-12 {
-    column-gap: var(--space-3);
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

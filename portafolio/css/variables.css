@@ -1,106 +1,205 @@
+/* =========================================
+   TURRXN — SECTIONS
+   Disposición de cada sección del landing.
+   Piezas reutilizables → components.css
+========================================= */
 
-:root {
-  /* ───────── Fondos ───────── */
-  --bg: #0b0b0c;
-  --bg-surface: #141416;
-  --bg-surface-2: #1c1c1f;
-  --bg-surface-3: #242427;
-
-  /* ───────── Bordes ───────── */
-  --border: #29292c;
-  --border-hover: #414145;
-  --line: var(--border);
-  --line-strong: var(--border-hover);
-  --plate: var(--bg-surface);
-
-  /* ───────── Acento ───────── */
-  --magenta: #F01188;
-  --magenta-dim: #8A1551;
-  --magenta-glow: rgba(240, 17, 136, 0.16);
-  --magenta-soft: rgba(240, 17, 136, 0.045);
-
-  --accent: var(--magenta);
-  --accent-muted: var(--magenta-dim);
-
-  /* ───────── Tipografía ───────── */
-  --text: #eeeae3;
-  --text-muted: #96938e;
-  --text-faint: #5e5c59;
-
-  /* ───────── Tonos metálicos ───────── */
-  --metal-1: #c2beb6;
-  --metal-2: #85817b;
-  --metal-3: #4b4946;
-
-  /* ───────── Tipografías ───────── */
-  --display: 'Archivo', system-ui, sans-serif;
-  --body: 'Inter', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
-
-  --wdth-condensed: 75%;
-  --wdth-normal: 100%;
-  --wdth-expanded: 125%;
-
-  /* ───────── Escala tipográfica ───────── */
-  --fs-xs: 0.75rem;
-  --fs-sm: 0.875rem;
-  --fs-base: 1rem;
-  --fs-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
-  --fs-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
-  --fs-2xl: clamp(2.25rem, 1.6rem + 3vw, 4rem);
-  --fs-hero: clamp(4rem, 10vw, 11rem);
-
-  --lh-tight: 0.95;
-  --lh-snug: 1.2;
-  --lh-body: 1.65;
-
-  --tracking-mono: 0.12em;
-  --tracking-display: -0.045em;
-
-  /* ───────── Espaciado ───────── */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --space-24: 6rem;
-  --space-32: 8rem;
-
-  --section-y: clamp(6rem, 8vw, 11rem);
-
-  /* ───────── Layout ───────── */
-  --container: 1440px;
-  --container-narrow: 760px;
-  --gutter: clamp(1.25rem, 4vw, 4.5rem);
-  --nav-h: 76px;
-
-  /* ───────── Forma ───────── */
-  --radius-sm: 2px;
-  --radius: 3px;
-  --radius-lg: 6px;
-
-  /* ───────── Movimiento ───────── */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-
-  --dur-fast: 150ms;
-  --dur: 300ms;
-  --dur-slow: 700ms;
-
-  /* ───────── Capas ───────── */
-  --z-bg: -1;
-  --z-base: 1;
-  --z-nav: 100;
-  --z-overlay: 200;
+.section-period {
+  color: var(--magenta);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --dur-fast: 0ms;
-    --dur: 0ms;
-    --dur-slow: 0ms;
+
+/* ---------- ARCHIVO ---------- */
+
+.archive {
+  border-top: 1px solid var(--border);
+}
+
+.archive .section-head {
+  margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  margin-top: 2rem;
+}
+
+.archive-footnote {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+}
+
+
+/* ---------- PROCESO ---------- */
+
+.workshop {
+  border-top: 1px solid var(--border);
+}
+
+
+/* ---------- PERFIL ---------- */
+
+.about {
+  border-top: 1px solid var(--border);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.6fr);
+  align-items: start;
+  gap: clamp(2rem, 8vw, 8rem);
+  margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+.about-copy {
+  max-width: 760px;
+}
+
+.about-copy h2 {
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+  font-family: var(--display);
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+  text-transform: uppercase;
+}
+
+.about-copy h2 span {
+  color: var(--magenta);
+}
+
+.about-copy p {
+  max-width: 680px;
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.9;
+}
+
+.about-aside {
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+.about-aside::before {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-bottom: 1.5rem;
+  background: var(--border-hover);
+  content: "";
+}
+
+
+/* ---------- CONTACTO ---------- */
+
+.contact {
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: start;
+  gap: clamp(3rem, 6vw, 7rem);
+  margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+.contact-layout > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contact-layout > div:first-child > p {
+  max-width: 420px;
+  margin: 0 0 2rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.contact h2 {
+  max-width: 100%;
+  margin: 0 0 2rem;
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 6.3vw, 7rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+  overflow-wrap: normal;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.contact h2 .accent {
+  color: var(--magenta);
+}
+
+.contact-links {
+  align-self: stretch;
+  margin-top: 0.5rem;
+}
+
+.contact-links a:first-child {
+  border-top: 0;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-aside {
+    max-width: 600px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .contact h2 {
+    font-size: clamp(3.5rem, 11vw, 6.5rem);
+  }
+
+  .contact-links {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .archive-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-footnote {
+    flex-direction: column;
+  }
+
+  .about-copy h2 {
+    font-size: clamp(2.8rem, 14vw, 5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .contact h2 {
+    font-size: clamp(2.8rem, 13vw, 4.5rem);
   }
 }

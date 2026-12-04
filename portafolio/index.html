@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Axel Turrén — 3D &amp; Diseño Digital</title>
 <meta name="description" content="Portafolio de Axel Turrén: modelado 3D, animación y diseño visual.">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#080808">
 <meta name="color-scheme" content="dark">
 
 <link rel="canonical" href="https://axturren.netlify.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M7 7h18v18H7z' fill='none' stroke='%23eeeae3'/%3E%3C/svg%3E">
-
+<link rel="icon" type="image/png" href="assets/images/AT.png" sizes="32x32">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Axel Turrén — 3D &amp; Diseño Digital">
 <meta property="og:description" content="Portafolio de modelado 3D, animación y diseño visual.">
@@ -44,169 +43,6 @@
 
 <script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
-<style>
-/* ===== PROCESO: miniaturas ===== */
-#workshop .timeline-step {
-  position: relative;
-  display: grid;
-  min-width: 0;
-  text-decoration: none;
-  cursor: zoom-in;
-}
-
-#workshop .timeline-step img {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: #111;
-  border: 1px solid rgba(240, 17, 136, .82);
-  outline: 1px solid rgba(240, 17, 136, .22);
-  outline-offset: 3px;
-  filter: grayscale(18%);
-  transition: transform .28s ease, filter .28s ease,
-              border-color .28s ease, box-shadow .28s ease;
-}
-
-#workshop .timeline-step:hover img,
-#workshop .timeline-step:focus-visible img {
-  transform: translateY(-4px);
-  filter: grayscale(0);
-  border-color: #f01188;
-  box-shadow: 0 0 0 1px rgba(240, 17, 136, .35),
-              0 12px 35px rgba(240, 17, 136, .2);
-}
-
-#workshop .timeline-step:focus-visible {
-  outline: 2px solid #f01188;
-  outline-offset: 8px;
-}
-
-/* ===== LIGHTBOX ===== */
-.process-lightbox[hidden] {
-  display: none !important;
-}
-
-.process-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  padding: 24px;
-  background: rgba(5, 5, 7, .9);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-
-.process-lightbox__panel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: min(1080px, 94vw);
-  max-height: 92vh;
-  margin: auto;
-  padding: clamp(10px, 2vw, 20px);
-  border: 1px solid rgba(240, 17, 136, .8);
-  background: #0b0b0c;
-  box-shadow: 0 24px 90px rgba(0, 0, 0, .55),
-              0 0 35px rgba(240, 17, 136, .16);
-  text-align: center;
-}
-
-.process-lightbox__panel figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  margin: 0;
-}
-
-.process-lightbox__image {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 72vh;
-  object-fit: contain;
-  border: 1px solid rgba(240, 17, 136, .22);
-}
-
-.process-lightbox__caption {
-  width: 100%;
-  margin-top: 12px;
-  color: #f01188;
-  font: 500 12px/1.5 "JetBrains Mono", monospace;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.process-lightbox__close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 5;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #f01188;
-  color: #fff;
-  background: rgba(10, 10, 12, .92);
-  font: 500 28px/1 Inter, sans-serif;
-  cursor: pointer;
-}
-
-.process-lightbox__navigation {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  width: 100%;
-  margin-top: 16px;
-}
-
-.process-lightbox__navigation button {
-  width: 42px;
-  height: 42px;
-  border: 1px solid #f01188;
-  color: #fff;
-  background: #0b0b0c;
-  font-size: 30px;
-  cursor: pointer;
-  transition: background .2s ease;
-}
-
-.process-lightbox__close:hover,
-.process-lightbox__close:focus-visible,
-.process-lightbox__navigation button:hover,
-.process-lightbox__navigation button:focus-visible {
-  background: #f01188;
-}
-
-.process-lightbox__navigation button:disabled {
-  opacity: .35;
-  cursor: default;
-}
-
-.process-lightbox__counter {
-  color: #f01188;
-  font: 12px "JetBrains Mono", monospace;
-  letter-spacing: .08em;
-}
-
-@media (max-width: 600px) {
-  .process-lightbox { padding: 12px; }
-  .process-lightbox__panel { width: 96vw; padding: 8px; }
-  .process-lightbox__image { max-height: 68vh; }
-}
-</style>
 </head>
 
 <body>
@@ -568,7 +404,7 @@
         Escríbeme.
       </p>
 
-      <a href="mailto:axel.turren-2005@gmail.com" class="btn-primary reveal">
+      <a href="mailto:axel.turren.2005@gmail.com" class="btn-primary reveal">
         Enviar correo <span aria-hidden="true">↗</span>
       </a>
     </div>
@@ -617,89 +453,8 @@
 <script src="js/main.js" defer></script>
 <script src="js/role-cycle.js" defer></script>
 <script src="js/hero.js" defer></script>
+<script src="js/lightbox.js" defer></script>
 
-<script>
-(() => {
-  const lightbox    = document.getElementById('process-lightbox');
-  const enlarged    = document.getElementById('process-lightbox-image');
-  const caption     = document.getElementById('process-lightbox-caption');
-  const closeButton = lightbox.querySelector('.process-lightbox__close');
-  const prevButton  = lightbox.querySelector('.process-lightbox__prev');
-  const nextButton  = lightbox.querySelector('.process-lightbox__next');
-  const counter     = lightbox.querySelector('.process-lightbox__counter');
-  const steps       = [...document.querySelectorAll('#workshop .timeline-step')];
-
-  let currentIndex = 0;
-  let lastFocused  = null;
-
-  const pad = n => String(n).padStart(2, '0');
-
-  function showImage(index) {
-    currentIndex = (index + steps.length) % steps.length;
-
-    const link  = steps[currentIndex];
-    const thumb = link.querySelector('img');
-    const text  = link.dataset.caption || thumb.alt || '';
-
-    enlarged.src = link.href;
-    enlarged.alt = thumb.alt || text;
-    caption.textContent = text;
-    counter.textContent = `${pad(currentIndex + 1)} / ${pad(steps.length)}`;
-
-    prevButton.disabled = nextButton.disabled = steps.length <= 1;
-  }
-
-  function openLightbox(link) {
-    lastFocused = link;
-    showImage(steps.indexOf(link));
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-    closeButton.focus();
-  }
-
-  function closeLightbox() {
-    lightbox.hidden = true;
-    enlarged.removeAttribute('src');
-    document.body.style.overflow = '';
-    if (lastFocused) lastFocused.focus();
-  }
-
-  steps.forEach(link => {
-    link.addEventListener('click', event => {
-      event.preventDefault();
-      openLightbox(link);
-    });
-  });
-
-  prevButton.addEventListener('click', () => showImage(currentIndex - 1));
-  nextButton.addEventListener('click', () => showImage(currentIndex + 1));
-  closeButton.addEventListener('click', closeLightbox);
-
-  lightbox.addEventListener('click', event => {
-    if (event.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', event => {
-    if (lightbox.hidden) return;
-    if (event.key === 'Escape')     closeLightbox();
-    if (event.key === 'ArrowLeft')  showImage(currentIndex - 1);
-    if (event.key === 'ArrowRight') showImage(currentIndex + 1);
-  });
-
-  // Swipe en móvil
-  let touchStartX = 0;
-
-  enlarged.addEventListener('touchstart', event => {
-    touchStartX = event.changedTouches[0].screenX;
-  }, { passive: true });
-
-  enlarged.addEventListener('touchend', event => {
-    const diff = event.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) < 50) return;
-    showImage(currentIndex + (diff > 0 ? -1 : 1));
-  }, { passive: true });
-})();
-</script>
 
 </body>
 </html>
