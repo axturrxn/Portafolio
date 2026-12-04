@@ -1,24 +1,134 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* ───────── Reset base ───────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+* {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  color-scheme: dark;
+  scrollbar-color: var(--border-hover) var(--bg);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
+          text-size-adjust: 100%;
+}
 
 body {
+  min-height: 100vh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--body);
-  line-height: 1.6;
-  overflow-x: hidden;
+  line-height: var(--lh-body);
+  overflow-x: hidden;   /* respaldo */
+  overflow-x: clip;     /* evita scroll horizontal sin romper sticky */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-::selection { background: var(--magenta); color: #fff; }
-
-a { color: inherit; text-decoration: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+/* ───────── Texto y enlaces ───────── */
+::selection {
+  background: var(--magenta);
+  color: var(--bg);
 }
 
-a:focus-visible, button:focus-visible {
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ───────── Medios ───────── */
+img,
+video,
+canvas,
+model-viewer {
+  display: block;
+  max-width: 100%;
+}
+
+/* ───────── Formularios ───────── */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ───────── Accesibilidad ───────── */
+:focus-visible {
   outline: 2px solid var(--magenta);
   outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-overlay);
+  padding: var(--space-2) var(--space-4);
+  background: var(--magenta);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ───────── Movimiento reducido ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
